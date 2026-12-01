@@ -1,6 +1,6 @@
 import { AuthResponse, LoginData, SignupData, User } from "../types/auth";
 
-const API_URL = 'https://192.168.1.5:5000/api';
+const API_URL = 'http://192.168.1.5:5000/api';
 
 async function request<T>(
     endpoint: string,

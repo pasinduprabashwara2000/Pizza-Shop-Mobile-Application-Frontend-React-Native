@@ -20,7 +20,7 @@ export default function LoginScreen({ navigation }: any) {
             setLoading(true);
             await login({email,password});
         }catch(error){
-            Alert.alert('Error','Login Failed');
+            Alert.alert('Login Failed', error instanceof Error ? error.message : 'Something went wrong');
         } finally {
             setLoading(false);
         }
@@ -29,7 +29,7 @@ export default function LoginScreen({ navigation }: any) {
 
     return (
         <KeyboardAvoidingView style={style.container} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-            <ScrollView>
+            <ScrollView contentContainerStyle={style.scroll}>
                 <View style={style.card}>
                     <Text style={style.logo}>Pizza Shop</Text>
                     <Text style={style.title}>Welcome Back !</Text>
@@ -41,7 +41,7 @@ export default function LoginScreen({ navigation }: any) {
 
                     <View style={style.footer}>
                         <Text style={style.footerText}>Don't Have An Account ?</Text>
-                        <TouchableOpacity onPress={()=>navigation.navigate('Signup')}>
+                        <TouchableOpacity onPress={()=>navigation.navigate('SignUp')}>
                             <Text style={style.link}>Sign Up</Text>
                         </TouchableOpacity>
                     </View>

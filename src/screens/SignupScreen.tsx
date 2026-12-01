@@ -34,7 +34,7 @@ export default function SignupScreen({navigation} : any){
             await signup({name,email,password});
             Alert.alert('success','Signup Successfully');
         } catch (error) {
-            Alert.alert('Signup Failed', 'Something went wrong');
+            Alert.alert('Signup Failed', error instanceof Error ? error.message : 'Something went wrong');
         } finally {
             setLoading(false);
         }
